@@ -1,0 +1,27 @@
+[hidden]{display:none!important}
+.suite-button{height:37px;padding:0 11px;border:1px solid #36402d;border-radius:6px;background:#1a2018;color:var(--lime);font:600 10px var(--sans);white-space:nowrap;cursor:pointer}.suite-button:hover{background:#252d20}.suite-button:disabled{opacity:.42;cursor:not-allowed}
+.ml-preview{margin-top:12px;padding:11px 12px;border:1px solid #26312a;border-radius:8px;background:#0e1312}
+.ml-preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ml-preview-head b{color:var(--lime);font-weight:600}
+.ml-preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ml-preview-grid small{display:block;font-size:9px;color:var(--muted);margin-bottom:2px}
+.ml-preview-grid strong{font:11px var(--mono);color:#e5e9ed}
+.risk-badge,.trigger-badge{font:9px var(--mono);padding:3px 7px;border-radius:4px;letter-spacing:.06em;border:1px solid transparent}
+.risk-badge.instant{color:#ff9a91;background:#2b1718;border-color:#512729}
+.risk-badge.weak{color:var(--orange);background:#292014;border-color:#4c391e}
+.risk-badge.moderate{color:var(--blue);background:#14212d;border-color:#24415c}
+.risk-badge.strong{color:var(--lime);background:#1b2517;border-color:#3b4d2c}
+.ml-compare-message{margin-top:9px;padding:8px 10px;border-radius:6px;background:#121a22;border:1px solid #25384b;color:var(--blue);font:10px var(--mono);line-height:1.5}
+.ml-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.ml-kpi-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.ml-kpi{background:#0d1013;border:1px solid #222830;border-radius:8px;padding:12px 14px}
+.ml-kpi strong{display:block;font:19px var(--mono);color:var(--text);margin:6px 0 3px}
+.ml-kpi small{font-size:10px;color:var(--muted)}
+.ml-table-wrap{overflow-x:auto;max-height:210px;overflow-y:auto}
+.ml-table{min-width:0!important;width:100%}
+.ml-table th,.ml-table td{padding:9px 10px!important}
+.trigger-badge.seed{color:#9aa5b1;background:#1a1f24;border-color:#2d353d}
+.trigger-badge.auto{color:var(--lime);background:#1b2517;border-color:#3b4d2c}
+.trigger-badge.manual{color:var(--blue);background:#14212d;border-color:#24415c}
+@media(max-width:900px){.ml-grid{grid-template-columns:1fr}.ml-preview-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){.action-row{flex-wrap:wrap}.primary-button{min-width:58%}.suite-button{flex:1}.stop-button{flex:0 0 auto}}

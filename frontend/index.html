@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d10"><title>Brute Force Password Cracking via OpenMP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css"><link rel="stylesheet" href="/static/css/suite.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail"><div class="brand-mark">⌘</div><a class="rail-link selected" href="#top" title="Dashboard">▦</a><a class="rail-link" href="#ml-pipeline" title="Continuous ML Pipeline">◈</a><a class="rail-link" href="#experiments" title="Experiments">◷</a><div class="rail-bottom">PDC</div></aside>
+    <main id="top">
+      <header class="topbar"><div><div class="eyebrow">PARALLEL &amp; DISTRIBUTED COMPUTING · CLOUD ML</div><h1>Brute Force Password Cracking via OpenMP</h1></div><div class="local-pill"><span class="live-dot"></span> CLOUD OPENMP + ML</div></header>
+      <section class="hero"><div><span class="eyebrow">PARALLEL BRUTE-FORCE BENCHMARK</span><h2>Brute force cracking<br><em>in parallel.</em></h2><p>Compare sequential brute-force password cracking with a real OpenMP shared-memory implementation over a bounded, local test space.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core">OMP</div><span class="node node-a">01</span><span class="node node-b">02</span><span class="node node-c">03</span><span class="node node-d">04</span></div></section>
+      <section class="stat-grid">
+        <article class="stat-card"><span class="eyebrow">LOGICAL PROCESSORS</span><strong id="cpu-count">—</strong><small>Available to this system</small></article>
+        <article class="stat-card"><span class="eyebrow">OPENMP ENGINE</span><strong class="status-line"><i id="engine-indicator" class="status-dot"></i><span id="engine-status">Checking</span></strong><small id="engine-detail">C++17 local runtime</small></article>
+        <article class="stat-card"><span class="eyebrow">RECORDED EXPERIMENTS</span><strong id="experiment-count">0</strong><small>Stored in this browser</small></article>
+        <article class="stat-card"><span class="eyebrow">SEARCH SPACE CAP</span><strong>250M</strong><small>Candidate evaluations</small></article>
+      </section>
+      <div class="section-heading"><div><span class="eyebrow">LAB CONTROLS</span><h2>Configure an experiment</h2></div><span class="hint">Test data stays on this computer.</span></div>
+      <section class="workspace-grid">
+        <article class="panel config-panel">
+          <div class="panel-head"><div><span class="step">01</span><h3>Brute-force configuration</h3></div><span class="tiny-label">BOUNDED INPUT</span></div>
+          <label for="preset">Character set</label><select id="preset"><option value="numeric">Numeric · 0–9</option><option value="lower">Lowercase · a–z</option><option value="upper">Uppercase · A–Z</option><option value="alnum">Alphanumeric</option><option value="custom">Custom</option></select>
+          <label for="charset">Active characters</label><input id="charset" value="0123456789" maxlength="256" autocomplete="off">
+          <div class="field-row"><div><label for="target">Test password</label><input id="target" value="731" maxlength="12" autocomplete="off" spellcheck="false"></div><div><label for="threads">OpenMP threads</label><select id="threads"><option value="1">1 thread</option><option value="2">2 threads</option><option value="4" selected>4 threads</option><option value="8">8 threads</option><option value="max">Maximum</option></select></div></div>
+          <div class="field-row"><div><label for="schedule">Scheduling</label><select id="schedule"><option value="static">Static</option><option value="dynamic">Dynamic · 64</option></select></div><div><label for="repetitions">Benchmark repeats</label><select id="repetitions"><option value="1">1 run</option><option value="3" selected>3 runs · average</option><option value="5">5 runs · average</option></select></div></div>
+          <label>Estimated search space</label><div id="space-estimate" class="estimate">1,000 candidates</div>
+          <div class="ml-preview" id="ml-preview">
+            <div class="ml-preview-head"><span class="eyebrow">ML PRE-RUN PREDICTION · <b id="ml-preview-ver">v1</b></span><span id="ml-risk-badge" class="risk-badge instant">INSTANT</span></div>
+            <div class="ml-preview-grid">
+              <div><small>Pred. Seq</small><strong id="ml-pred-seq">—</strong></div>
+              <div><small>Pred. OpenMP</small><strong id="ml-pred-par">—</strong></div>
+              <div><small>Pred. Speedup</small><strong id="ml-pred-speedup">—</strong></div>
+              <div><small>Suggested</small><strong id="ml-pred-threads">—</strong></div>
+            </div>
+          </div>
+          <div id="input-error" class="error-message" role="alert"></div>
+          <div class="action-row"><button id="run-button" class="primary-button"><span>▶</span> Run brute force</button><button id="suite-button" class="suite-button">Run benchmark suite</button><button id="stop-button" class="stop-button" disabled>Stop</button></div>
+          <div class="micro-note"><span>ⓘ</span> Educational demo: cracks only the local test password you enter. Max 250 million candidates.</div>
+        </article>
+        <article class="panel execution-panel">
+          <div class="panel-head"><div><span class="step">02</span><h3>Live execution</h3></div><span id="run-state" class="run-state">READY</span></div>
+          <div class="execution-empty" id="execution-empty"><div class="terminal-icon">&gt;_</div><strong>Ready when you are</strong><p>Run the same password keyspace through sequential and OpenMP brute-force engines to compare performance.</p></div>
+          <div id="execution-results" hidden>
+            <div class="compare-row"><div class="compare-label"><span class="mini-dot sequential"></span> Sequential</div><strong id="seq-time">—</strong></div>
+            <div class="compare-row"><div class="compare-label"><span class="mini-dot parallel"></span> OpenMP parallel</div><strong id="par-time">—</strong></div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+            <div class="execution-meta"><span id="candidate-count">0 candidates</span><span id="active-threads">0 active threads</span></div>
+            <div class="worker-list" id="worker-list"></div>
+            <div id="found-message" class="found-message"></div>
+            <div id="ml-compare-message" class="ml-compare-message" hidden></div>
+          </div>
+        </article>
+      </section>
+      <section class="metric-grid">
+        <article class="metric-card"><span class="eyebrow">SPEEDUP</span><strong id="speedup">—</strong><small>T<sub>sequential</sub> / T<sub>parallel</sub></small><div class="metric-glyph">↗</div></article>
+        <article class="metric-card"><span class="eyebrow">PARALLEL EFFICIENCY</span><strong id="efficiency">—</strong><small>Speedup / actual threads</small><div class="metric-glyph">◌</div></article>
+        <article class="metric-card"><span class="eyebrow">SEQUENTIAL RATE</span><strong id="seq-rate">—</strong><small>Candidate checks per second</small><div class="metric-glyph">⌁</div></article>
+        <article class="metric-card"><span class="eyebrow">PARALLEL RATE</span><strong id="par-rate">—</strong><small>Candidate checks per second</small><div class="metric-glyph">⌁</div></article>
+      </section>
+      <div class="section-heading" id="ml-pipeline"><div><span class="eyebrow">CONTINUOUS ML PIPELINE · SQLITE + SCIKIT-LEARN</span><h2>Cloud ML crack-time predictor</h2></div><span class="hint">Auto-retrains every 2 live OpenMP runs and saves versioned artifacts.</span></div>
+      <section class="ml-grid">
+        <article class="panel ml-status-panel">
+          <div class="panel-head"><div><span class="step">ML</span><h3>Active model &amp; pipeline</h3></div><button id="retrain-button" class="suite-button">↻ Retrain now</button></div>
+          <div class="ml-kpi-row">
+            <div class="ml-kpi"><span class="eyebrow">ACTIVE VERSION</span><strong id="ml-version">v1</strong><small id="ml-trained-at">Bootstrapped</small></div>
+            <div class="ml-kpi"><span class="eyebrow">SQLITE SAMPLES</span><strong id="ml-samples">—</strong><small id="ml-samples-detail">Seed + live runs</small></div>
+            <div class="ml-kpi"><span class="eyebrow">CROSS-VAL R² (PAR)</span><strong id="ml-r2">—</strong><small id="ml-mae">Speedup MAE: —</small></div>
+            <div class="ml-kpi"><span class="eyebrow">AUTO-RETRAIN</span><strong id="ml-pending">0 / 2</strong><small>Live runs to next version</small></div>
+          </div>
+          <div class="micro-note"><span>◈</span> Pipeline: Every completed OpenMP crack logs real timings to SQLite, compares predicted vs. actual speedup, weights live cloud runs 3× higher, and retrains a versioned scikit-learn Ridge pipeline.</div>
+        </article>
+        <article class="panel ml-versions-panel">
+          <div class="panel-head"><div><span class="step">CI</span><h3>Model version registry</h3></div><span class="tiny-label">CONTINUOUS IMPROVEMENT</span></div>
+          <div class="ml-table-wrap">
+            <table class="ml-table">
+              <thead><tr><th>VER</th><th>TRIGGER</th><th>SAMPLES</th><th>PAR R²</th><th>MAE</th></tr></thead>
+              <tbody id="ml-versions-body"><tr><td colspan="5" class="table-empty">Loading model versions…</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+      <div class="section-heading chart-heading"><div><span class="eyebrow">MEASURED RUNS</span><h2>Performance overview</h2></div><span class="hint">Charts update from completed experiments.</span></div>
+      <section class="chart-grid"><article class="panel chart-card"><div class="panel-head"><h3>Execution time</h3><span class="chart-unit">seconds</span></div><canvas id="time-chart"></canvas></article><article class="panel chart-card"><div class="panel-head"><h3>Speedup by thread count</h3><span class="chart-unit">× faster</span></div><canvas id="speed-chart"></canvas></article><article class="panel chart-card"><div class="panel-head"><h3>Parallel efficiency</h3><span class="chart-unit">ratio</span></div><canvas id="eff-chart"></canvas></article><article class="panel chart-card"><div class="panel-head"><h3>Throughput</h3><span class="chart-unit">checks / sec</span></div><canvas id="rate-chart"></canvas></article></section>
+      <section class="panel history-panel" id="experiments"><div class="panel-head history-head"><div><span class="eyebrow">LOCAL HISTORY</span><h2>Experiments</h2></div><div class="history-actions"><button id="export-button" class="quiet-button">↓ Export CSV</button><button id="clear-button" class="quiet-button">Clear history</button></div></div><div class="table-wrap"><table><thead><tr><th>RUN</th><th>DATE / TIME</th><th>CONFIGURATION</th><th>THREADS</th><th>SEQUENTIAL</th><th>PARALLEL</th><th>SPEEDUP</th><th>EFFICIENCY</th></tr></thead><tbody id="history-body"><tr><td colspan="8" class="table-empty">Your completed runs will appear here.</td></tr></tbody></table></div></section>
+      <footer><span>Brute Force Password Cracking via OpenMP <span class="footer-sep">/</span> PDC Course Project</span><span>Measured locally · bounded test keyspace</span></footer>
+    </main>
+  </div>
+  <script src="/static/js/dashboard.js"></script>
+</body></html>

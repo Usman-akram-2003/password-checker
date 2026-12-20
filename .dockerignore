@@ -1,0 +1,11 @@
+build/
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+backend/.jobs/
+backend/data/
+.git/
+*.obj
+*.exe
